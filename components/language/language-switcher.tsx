@@ -23,10 +23,10 @@ function getNextPath(pathname: string, nextLocale: Locale) {
   return `/${nextLocale}${pathname === "/" ? "" : pathname}`;
 }
 
-export default function LanguageSwitcher({ locale }: { locale: Locale }) {
+export default function LanguageSwitcher({ locale, alternatePath }: { locale: Locale; alternatePath?: string }) {
   const pathname = usePathname();
   const nextLocale = locale === "tr" ? "en" : "tr";
-  const href = getNextPath(pathname, nextLocale);
+  const href = alternatePath ?? getNextPath(pathname, nextLocale);
 
   return (
     <Button variant="outline" size="sm" asChild>

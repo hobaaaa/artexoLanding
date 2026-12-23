@@ -10,10 +10,24 @@ import Navbar from "../../../../components/sections/navbar/default";
 import { Badge } from "../../../../components/ui/badge";
 import { LayoutLines } from "../../../../components/ui/layout-lines";
 import { Section } from "../../../../components/ui/section";
-import { siteConfig } from "../../../../config/site";
+import { getTrialUrl, siteConfig } from "../../../../config/site";
 import { blogDictionary } from "../../../../dictionaries/blog";
-import { getAlternateLanguages, getLocalizedPath, isLocale, type Locale,locales } from "../../../../dictionaries/i18n";
+import { getLocalizedPath, isLocale, type Locale,locales } from "../../../../dictionaries/i18n";
 import { getBlogPost, getBlogSlugs } from "../../../../sanity/fetch";
+
+const legacyTranslations: Record<string, string> = {
+  "online-appointment-scheduling-for-dental-clinics": "dis-klinikleri-icin-online-randevu-sistemi",
+  "dis-klinikleri-icin-online-randevu-sistemi": "online-appointment-scheduling-for-dental-clinics",
+  "appointment-scheduling-for-psychologists": "psikologlar-icin-online-randevu-sistemi",
+  "psikologlar-icin-online-randevu-sistemi": "appointment-scheduling-for-psychologists",
+  "what-is-an-online-appointment-booking-system": "online-randevu-sistemi-nedir",
+  "online-randevu-sistemi-nedir": "what-is-an-online-appointment-booking-system",
+};
+async function linkedTranslation(locale: Locale, slug: string) {
+  const other = locale === "tr" ? "en" : "tr";
+  const alternate = await getBlogPost(other, legacyTranslations[slug] ?? slug);
+  return alternate ? getLocalizedPath(other, `/blog/${alternate.slug}`) : undefined;
+}
 
 interface BlogPostPageProps {
   params: Promise<{
@@ -54,7 +68,7 @@ function getFooterColumns(locale: Locale, t: (typeof blogDictionary)[Locale]) {
       links: [
         { text: t.nav.home, href: getLocalizedPath(locale) },
         { text: t.nav.blog, href: getLocalizedPath(locale, "/blog") },
-        { text: t.footer.demo, href: `${getLocalizedPath(locale)}#iletisim` },
+        { text: t.footer.demo, href: getTrialUrl(locale) ?? `${getLocalizedPath(locale)}#iletisim` },
       ],
     },
     {
@@ -101,13 +115,15 @@ export async function generateMetadata({ params }: BlogPostPageProps): Promise<M
   }
 
   const path = getLocalizedPath(locale, `/blog/${post.slug}`);
+  const alternate = await linkedTranslation(locale, post.slug);
+  const other = locale === "tr" ? "en" : "tr";
 
   return {
     title: post.title,
     description: post.excerpt,
     alternates: {
       canonical: path,
-      languages: getAlternateLanguages(`/blog/${post.slug}`),
+      languages: alternate ? { [locale]: path, [other]: alternate, "x-default": locale === "tr" ? path : alternate } : undefined,
     },
     openGraph: {
       type: "article",
@@ -146,6 +162,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 
   const homePath = getLocalizedPath(locale);
   const blogPath = getLocalizedPath(locale, "/blog");
+  const alternate = await linkedTranslation(locale, post.slug);
 
   return (
     <main className="min-h-screen bg-background text-foreground">
@@ -157,7 +174,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
         mobileLinks={[
           { text: t.nav.home, href: homePath },
           { text: t.nav.blog, href: blogPath },
-          { text: t.nav.demo, href: `${homePath}#iletisim` },
+          { text: t.nav.demo, href: getTrialUrl(locale) ?? `${homePath}#iletisim` },
         ]}
         customNavigation={
           <nav className="hidden items-center gap-6 md:flex">
@@ -167,20 +184,20 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
             <Link href={blogPath} className="text-sm font-medium text-foreground">
               {t.nav.blog}
             </Link>
-            <Link href={`${homePath}#iletisim`} className="text-sm font-medium text-muted-foreground hover:text-foreground">
+            <Link href={getTrialUrl(locale) ?? `${homePath}#iletisim`} className="text-sm font-medium text-muted-foreground hover:text-foreground">
               {t.nav.demo}
             </Link>
           </nav>
         }
         actions={[
           {
-            text: t.nav.contact,
-            href: `${homePath}#iletisim`,
+            text: t.nav.demo,
+            href: getTrialUrl(locale) ?? `${homePath}#iletisim`,
             isButton: true,
             variant: "default",
           },
         ]}
-        rightSlot={<LanguageSwitcher locale={locale} />}
+        rightSlot={<LanguageSwitcher locale={locale} alternatePath={alternate ?? getLocalizedPath(locale === "tr" ? "en" : "tr", "/blog")} />}
       />
 
       <Section>

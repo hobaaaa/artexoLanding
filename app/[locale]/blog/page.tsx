@@ -10,7 +10,7 @@ import Navbar from "../../../components/sections/navbar/default";
 import { Badge } from "../../../components/ui/badge";
 import { LayoutLines } from "../../../components/ui/layout-lines";
 import { Section } from "../../../components/ui/section";
-import { siteConfig } from "../../../config/site";
+import { getTrialUrl, siteConfig } from "../../../config/site";
 import { blogDictionary } from "../../../dictionaries/blog";
 import { getAlternateLanguages, getLocalizedPath, isLocale, type Locale } from "../../../dictionaries/i18n";
 import { getBlogPosts } from "../../../sanity/fetch";
@@ -41,7 +41,7 @@ function getFooterColumns(locale: Locale, t: (typeof blogDictionary)[Locale]) {
       links: [
         { text: t.nav.home, href: getLocalizedPath(locale) },
         { text: t.nav.blog, href: getLocalizedPath(locale, "/blog") },
-        { text: t.footer.demo, href: `${getLocalizedPath(locale)}#iletisim` },
+        { text: t.footer.demo, href: getTrialUrl(locale) ?? `${getLocalizedPath(locale)}#iletisim` },
       ],
     },
     {
@@ -111,7 +111,7 @@ export default async function BlogPage({ params }: BlogPageProps) {
         mobileLinks={[
           { text: t.nav.home, href: homePath },
           { text: t.nav.blog, href: blogPath },
-          { text: t.nav.demo, href: `${homePath}#iletisim` },
+          { text: t.nav.demo, href: getTrialUrl(locale) ?? `${homePath}#iletisim` },
         ]}
         customNavigation={
           <nav className="hidden items-center gap-6 md:flex">
@@ -121,15 +121,15 @@ export default async function BlogPage({ params }: BlogPageProps) {
             <Link href={blogPath} className="text-sm font-medium text-foreground">
               {t.nav.blog}
             </Link>
-            <Link href={`${homePath}#iletisim`} className="text-sm font-medium text-muted-foreground hover:text-foreground">
+            <Link href={getTrialUrl(locale) ?? `${homePath}#iletisim`} className="text-sm font-medium text-muted-foreground hover:text-foreground">
               {t.nav.demo}
             </Link>
           </nav>
         }
         actions={[
           {
-            text: t.nav.contact,
-            href: `${homePath}#iletisim`,
+            text: t.nav.demo,
+            href: getTrialUrl(locale) ?? `${homePath}#iletisim`,
             isButton: true,
             variant: "default",
           },

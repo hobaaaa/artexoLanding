@@ -10,7 +10,7 @@ export const landingDictionary = {
       audience: "Kimler İçin",
       howItWorks: "Nasıl Çalışır",
       blog: "Blog",
-      demo: "Demo İste",
+      demo: "Denemeyi Başlat",
       contact: "Bize Ulaşın",
     },
     hero: {
@@ -18,7 +18,7 @@ export const landingDictionary = {
       title: "Telefon Trafiğine Son Verin. Randevularınız Kendi Kendini Yönetsin!",
       description:
         "Salonunuzda, kliniğinizde veya merkezinizde müşterilerle ilgilenirken sürekli çalan telefonlardan yorulmadınız mı? artexoApp; kuaförler, güzellik merkezleri, hekimler ve diyetisyenler için geliştirilmiş yeni nesil bir akıllı randevu platformudur. Müşterileriniz müsait saatlerinizi görsün, randevusunu saniyeler içinde alsın, siz sadece işinize odaklanın.",
-      primaryCta: "İşletmem İçin Hemen Satın Al / Demo İste",
+      primaryCta: "14 gün ücretsiz dene",
       trialCta: "14 gün ücretsiz dene",
       secondaryCta: "Nasıl Çalışır?",
       logoAlt: "artexoApp kuaför ve güzellik merkezi randevu sistemi logosu",
@@ -116,10 +116,10 @@ export const landingDictionary = {
       soon: "Yakında",
     },
     contact: {
-      label: "Demo ve satın alma",
-      title: "İşletmenizi Dijital Çağa Taşımaya Hazır mısınız?",
-      text: "Sınırlı sayıdaki öncelikli işletme arasında yerinizi alın. Formu doldurun veya bizimle doğrudan iletişime geçin, sisteminizi aynı gün içinde teslim edelim.",
-      privacy: "Bilgileriniz yalnızca demo talebiniz için kullanılır.",
+      label: "14 günlük ücretsiz deneme",
+      title: "İşletmenizin dijital randevu sistemini bugün kurun.",
+      text: "Kendi işletme hesabınızı açın, hizmetlerinizi ve personelinizi ekleyin. Artexo ile randevu yönetimini 14 gün ücretsiz deneyin.",
+      privacy: "Kredi kartı gerekmez. Deneme süresi işletmenizi kurduğunuzda başlar.",
     },
     form: {
       name: "Ad Soyad",
@@ -139,10 +139,10 @@ export const landingDictionary = {
       businessNamePlaceholder: "İşletmenizin adı",
       note: "Kısa Not",
       notePlaceholder: "Kaç personeliniz var, hangi hizmetleri veriyorsunuz?",
-      submit: "Demo Talebi Gönder",
+      submit: "Mesaj Gönder",
       sending: "Gönderiliyor",
       success: "Talep Alındı",
-      successMessage: "Demo talebiniz alındı.",
+      successMessage: "Mesajınız alındı.",
       errorMessage: "Form gönderilemedi. Tekrar deneyin.",
     },
     footer: {
@@ -176,7 +176,7 @@ export const landingDictionary = {
       audience: "Who It Helps",
       howItWorks: "How It Works",
       blog: "Blog",
-      demo: "Request Demo",
+      demo: "Start Free Trial",
       contact: "Contact Us",
     },
     hero: {
@@ -184,7 +184,7 @@ export const landingDictionary = {
       title: "Stop Chasing Calls. Let Your Appointments Manage Themselves.",
       description:
         "Tired of constant phone calls while serving customers in your salon, clinic, or wellness center? artexoApp is a next-generation smart appointment platform built for barbers, salons, beauty centers, clinics, doctors, psychologists, and dietitians. Let customers see your available times, book in seconds, and let your team focus on the work.",
-      primaryCta: "Buy / Request a Demo for My Business",
+      primaryCta: "Start a 14-day free trial",
       trialCta: "Start a 14-day free trial",
       secondaryCta: "How It Works",
       logoAlt: "artexoApp appointment scheduling platform logo for salons and clinics",
@@ -282,10 +282,10 @@ export const landingDictionary = {
       soon: "Soon",
     },
     contact: {
-      label: "Demo and purchase",
-      title: "Ready to Bring Your Business Into the Digital Age?",
-      text: "Take your place among a limited number of priority businesses. Fill out the form or contact us directly and we can prepare your system within the same day.",
-      privacy: "Your information is used only for your demo request.",
+      label: "14-day free trial",
+      title: "Set up your online appointment system today.",
+      text: "Create your business account, add your services and staff, and try Artexo appointment management free for 14 days.",
+      privacy: "No credit card required. Your trial begins when you set up your business.",
     },
     form: {
       name: "Full Name",
@@ -305,10 +305,10 @@ export const landingDictionary = {
       businessNamePlaceholder: "Your business name",
       note: "Short Note",
       notePlaceholder: "How many staff members do you have and which services do you offer?",
-      submit: "Send Demo Request",
+      submit: "Send Message",
       sending: "Sending",
       success: "Request Received",
-      successMessage: "Your demo request has been received.",
+      successMessage: "Your message has been received.",
       errorMessage: "The form could not be sent. Please try again.",
     },
     footer: {

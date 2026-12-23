@@ -19,7 +19,6 @@ import { getLocalizedPath,type Locale } from "../dictionaries/i18n";
 import { type LandingDictionary } from "../dictionaries/landing";
 import type { BlogPost } from "../sanity/fetch";
 import BlogCard from "./blog-card";
-import ContactForm from "./contact-form";
 import LanguageSwitcher from "./language/language-switcher";
 import Reveal from "./reveal";
 import Footer from "./sections/footer/default";
@@ -58,7 +57,7 @@ function getNavigationLinks(locale: Locale, t: LandingDictionary) {
     { text: t.nav.audience, href: `${home}#kimler-icin` },
     { text: t.nav.howItWorks, href: `${home}#nasil-calisir` },
     { text: t.nav.blog, href: getLocalizedPath(locale, "/blog") },
-    { text: t.nav.demo, href: `${home}#iletisim` },
+    { text: t.nav.demo, href: getTrialUrl(locale) ?? `${home}#iletisim` },
   ];
 }
 
@@ -171,7 +170,7 @@ function StructuredData({ locale, t }: { locale: Locale; t: LandingDictionary })
         offers: {
           "@type": "Offer",
           availability: "https://schema.org/InStock",
-          url: `${url}#iletisim`,
+          url: getTrialUrl(locale) ?? `${url}#iletisim`,
         },
       },
       {
@@ -185,7 +184,7 @@ function StructuredData({ locale, t }: { locale: Locale; t: LandingDictionary })
           "@type": "BusinessAudience",
           audienceType: "Appointment-based service businesses",
         },
-        url: `${url}#iletisim`,
+        url: getTrialUrl(locale) ?? `${url}#iletisim`,
       },
     ],
   };
@@ -279,7 +278,7 @@ export default function LandingPage({
                 </a>
               </Button>
               <Button variant="glow" size="lg" asChild>
-                <a href={trialUrl ? "#iletisim" : "#ozellikler"}>{trialUrl ? t.nav.demo : t.hero.secondaryCta}</a>
+                <a href="#nasil-calisir">{t.hero.secondaryCta}</a>
               </Button>
             </div>
           </div>
@@ -458,7 +457,7 @@ export default function LandingPage({
               </p>
               <div className="mt-6 flex flex-col gap-3">
                 <a
-                  href="mailto:info@artexo.app?subject=artexoApp%20demo%20request"
+                  href="mailto:info@artexo.app"
                   className="flex items-center gap-3 font-medium text-foreground"
                 >
                   <MailIcon className="size-5 text-brand" />
@@ -471,7 +470,13 @@ export default function LandingPage({
               </div>
             </div>
 
-            <ContactForm text={t.form} />
+            <div className="rounded-xl border bg-card p-6 shadow-lg sm:p-8">
+              <h3 className="text-2xl font-semibold">{t.hero.trialCta}</h3>
+              <p className="mt-3 text-muted-foreground">{t.contact.privacy}</p>
+              <Button size="lg" className="mt-6 w-full" asChild>
+                <a href={trialUrl ?? "mailto:info@artexo.app"}>{trialUrl ? t.hero.trialCta : t.nav.contact}<ArrowRightIcon className="ml-1 size-4" /></a>
+              </Button>
+            </div>
           </Reveal>
         </Section>
       </section>
@@ -499,7 +504,7 @@ export default function LandingPage({
           {
             title: t.footer.contact,
             links: [
-              { text: t.nav.demo, href: `${homePath}#iletisim` },
+              { text: t.nav.demo, href: trialUrl ?? `${homePath}#iletisim` },
               { text: "info@artexo.app", href: "mailto:info@artexo.app" },
             ],
           },

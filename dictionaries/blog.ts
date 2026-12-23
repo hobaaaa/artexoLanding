@@ -5,7 +5,7 @@ export const blogDictionary = {
     nav: {
       home: "Ana Sayfa",
       blog: "Blog",
-      demo: "Demo İste",
+      demo: "14 gün ücretsiz dene",
       contact: "Bize Ulaşın",
     },
     list: {
@@ -34,7 +34,7 @@ export const blogDictionary = {
       barber: "Kuaför ve Berberler",
       beauty: "Güzellik Merkezleri",
       clinic: "Klinik ve Danışmanlar",
-      demo: "Demo Talebi",
+      demo: "Ücretsiz Deneme",
     },
     logoAlt: "artexoApp online randevu sistemi blog logosu",
   },
@@ -42,7 +42,7 @@ export const blogDictionary = {
     nav: {
       home: "Home",
       blog: "Blog",
-      demo: "Request Demo",
+      demo: "Start Free Trial",
       contact: "Contact Us",
     },
     list: {
@@ -71,7 +71,7 @@ export const blogDictionary = {
       barber: "Barbers and Hair Salons",
       beauty: "Beauty Centers",
       clinic: "Clinics and Consultants",
-      demo: "Demo Request",
+      demo: "Free Trial",
     },
     logoAlt: "artexoApp online appointment scheduling blog logo",
   },
