@@ -1,7 +1,7 @@
 import type { Locale } from "../dictionaries/i18n";
 
 export function getTrialUrl(locale: Locale) {
-  const origin = process.env.ARTEXO_TRIAL_APP_ORIGIN?.trim();
+  const origin = process.env.ARTEXO_TRIAL_APP_ORIGIN?.trim() || (process.env.VERCEL_ENV === "production" ? "https://app.artexo.app" : "");
   if (!origin) return null;
   const url = new URL(origin);
   const local = ["localhost", "127.0.0.1"].includes(url.hostname);
