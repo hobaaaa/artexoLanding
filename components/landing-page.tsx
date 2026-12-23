@@ -14,7 +14,7 @@
 } from "lucide-react";
 import Image from "next/image";
 
-import { siteConfig } from "../config/site";
+import { getTrialUrl, siteConfig } from "../config/site";
 import { getLocalizedPath,type Locale } from "../dictionaries/i18n";
 import { type LandingDictionary } from "../dictionaries/landing";
 import type { BlogPost } from "../sanity/fetch";
@@ -210,6 +210,7 @@ export default function LandingPage({
   const homePath = getLocalizedPath(locale);
   const blogPath = getLocalizedPath(locale, "/blog");
   const navigationLinks = getNavigationLinks(locale, t);
+  const trialUrl = getTrialUrl(locale);
 
   return (
     <main className="min-h-screen w-full bg-background text-foreground">
@@ -240,8 +241,8 @@ export default function LandingPage({
         }
         actions={[
           {
-            text: t.nav.contact,
-            href: `${homePath}#iletisim`,
+            text: trialUrl ? t.hero.trialCta : t.nav.contact,
+            href: trialUrl ?? `${homePath}#iletisim`,
             isButton: true,
             variant: "default",
           },
@@ -272,13 +273,13 @@ export default function LandingPage({
             </p>
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
               <Button size="lg" asChild>
-                <a href="#iletisim">
-                  {t.hero.primaryCta}
+                <a href={trialUrl ?? "#iletisim"}>
+                  {trialUrl ? t.hero.trialCta : t.hero.primaryCta}
                   <ArrowRightIcon className="ml-1 size-4" />
                 </a>
               </Button>
               <Button variant="glow" size="lg" asChild>
-                <a href="#ozellikler">{t.hero.secondaryCta}</a>
+                <a href={trialUrl ? "#iletisim" : "#ozellikler"}>{trialUrl ? t.nav.demo : t.hero.secondaryCta}</a>
               </Button>
             </div>
           </div>

@@ -1,3 +1,17 @@
+import type { Locale } from "../dictionaries/i18n";
+
+export function getTrialUrl(locale: Locale) {
+  const origin = process.env.ARTEXO_TRIAL_APP_ORIGIN?.trim();
+  if (!origin) return null;
+  const url = new URL(origin);
+  const local = ["localhost", "127.0.0.1"].includes(url.hostname);
+  if ((url.protocol !== "https:" && !(local && url.protocol === "http:")) ||
+      url.username || url.password || url.pathname !== "/" || url.search || url.hash) {
+    throw new Error("ARTEXO_TRIAL_APP_ORIGIN must be an application origin");
+  }
+  return new URL(`/${locale}/trial`, url.origin).href;
+}
+
 export const siteConfig = {
   name: "artexoApp",
   url: "https://www.artexo.app",

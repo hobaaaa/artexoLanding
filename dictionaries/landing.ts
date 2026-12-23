@@ -19,6 +19,7 @@ export const landingDictionary = {
       description:
         "Salonunuzda, kliniğinizde veya merkezinizde müşterilerle ilgilenirken sürekli çalan telefonlardan yorulmadınız mı? artexoApp; kuaförler, güzellik merkezleri, hekimler ve diyetisyenler için geliştirilmiş yeni nesil bir akıllı randevu platformudur. Müşterileriniz müsait saatlerinizi görsün, randevusunu saniyeler içinde alsın, siz sadece işinize odaklanın.",
       primaryCta: "İşletmem İçin Hemen Satın Al / Demo İste",
+      trialCta: "14 gün ücretsiz dene",
       secondaryCta: "Nasıl Çalışır?",
       logoAlt: "artexoApp kuaför ve güzellik merkezi randevu sistemi logosu",
     },
@@ -184,6 +185,7 @@ export const landingDictionary = {
       description:
         "Tired of constant phone calls while serving customers in your salon, clinic, or wellness center? artexoApp is a next-generation smart appointment platform built for barbers, salons, beauty centers, clinics, doctors, psychologists, and dietitians. Let customers see your available times, book in seconds, and let your team focus on the work.",
       primaryCta: "Buy / Request a Demo for My Business",
+      trialCta: "Start a 14-day free trial",
       secondaryCta: "How It Works",
       logoAlt: "artexoApp appointment scheduling platform logo for salons and clinics",
     },
