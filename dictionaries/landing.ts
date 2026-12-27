@@ -10,6 +10,9 @@ export const landingDictionary = {
       domestic: "Türkiye",
       international: "Türkiye dışındaki işletmeler",
       month: "ay",
+      guide: "Kurulum rehberini e-postayla iste",
+      guideSubject: "Artexo kurulum rehberi talebi",
+      guideRequest: "Artexo kurulum rehberinin bu e-posta adresine gönderilmesini istiyorum.\nİşletmem: ",
     },
     nav: {
       pricing: "Fiyatlar",
@@ -184,6 +187,9 @@ export const landingDictionary = {
       domestic: "Türkiye",
       international: "Businesses outside Türkiye",
       month: "month",
+      guide: "Request the setup guide by email",
+      guideSubject: "Artexo setup guide request",
+      guideRequest: "Please send the Artexo setup guide to this email address.\nMy business: ",
     },
     nav: {
       pricing: "Pricing",

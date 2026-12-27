@@ -435,6 +435,12 @@ export default function LandingPage({
             <Button size="lg" className="mt-6" asChild>
               <a href={trialUrl ?? "#iletisim"}>{t.hero.trialCta}<ArrowRightIcon className="ml-1 size-4" /></a>
             </Button>
+            <a
+              className="mx-auto mt-4 block w-fit text-sm font-medium underline underline-offset-4"
+              href={`mailto:info@artexo.app?subject=${encodeURIComponent(t.pricing.guideSubject)}&body=${encodeURIComponent(t.pricing.guideRequest)}`}
+            >
+              {t.pricing.guide}
+            </a>
           </Reveal>
         </Section>
       </section>
