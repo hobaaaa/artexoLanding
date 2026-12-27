@@ -56,6 +56,7 @@ function getNavigationLinks(locale: Locale, t: LandingDictionary) {
     { text: t.nav.features, href: `${home}#ozellikler` },
     { text: t.nav.audience, href: `${home}#kimler-icin` },
     { text: t.nav.howItWorks, href: `${home}#nasil-calisir` },
+    { text: t.nav.pricing, href: `${home}#pricing` },
     { text: t.nav.blog, href: getLocalizedPath(locale, "/blog") },
     { text: t.nav.demo, href: getTrialUrl(locale) ?? `${home}#iletisim` },
   ];
@@ -167,11 +168,10 @@ function StructuredData({ locale, t }: { locale: Locale; t: LandingDictionary })
         operatingSystem: "Web, iOS, Android",
         description: t.seo.description,
         provider: { "@id": `${siteConfig.url}/#organization` },
-        offers: {
-          "@type": "Offer",
-          availability: "https://schema.org/InStock",
-          url: getTrialUrl(locale) ?? `${url}#iletisim`,
-        },
+        offers: [
+          { "@type": "Offer", price: 990, priceCurrency: "TRY", eligibleRegion: "TR", url: `${url}#pricing` },
+          { "@type": "Offer", price: 19.90, priceCurrency: "USD", ineligibleRegion: "TR", url: `${url}#pricing` },
+        ],
       },
       {
         "@type": "Service",
@@ -417,6 +417,28 @@ export default function LandingPage({
         </Section>
       </section>
 
+      <section id="pricing" aria-labelledby="pricing-title" className="scroll-mt-24">
+        <Section>
+          <Reveal className="mx-auto max-w-3xl text-center">
+            <h2 id="pricing-title" className="text-3xl font-semibold sm:text-5xl">{t.pricing.title}</h2>
+            <p className="mt-5 text-lg leading-8 text-muted-foreground">{t.pricing.detail}</p>
+            <dl className="mt-8 grid gap-4 sm:grid-cols-2">
+              <div className="rounded-xl border bg-card p-6">
+                <dt>{t.pricing.domestic}</dt>
+                <dd className="mt-2 text-3xl font-semibold">990 TL <span className="text-base font-normal">/ {t.pricing.month}</span></dd>
+              </div>
+              <div className="rounded-xl border bg-card p-6">
+                <dt>{t.pricing.international}</dt>
+                <dd className="mt-2 text-3xl font-semibold">{locale === "tr" ? "19,90" : "19.90"} USD <span className="text-base font-normal">/ {t.pricing.month}</span></dd>
+              </div>
+            </dl>
+            <Button size="lg" className="mt-6" asChild>
+              <a href={trialUrl ?? "#iletisim"}>{t.hero.trialCta}<ArrowRightIcon className="ml-1 size-4" /></a>
+            </Button>
+          </Reveal>
+        </Section>
+      </section>
+
       {latestPosts.length > 0 && (
         <section id="blog">
           <Section>
@@ -490,6 +512,7 @@ export default function LandingPage({
             links: [
               { text: t.nav.problem, href: `${homePath}#cozum` },
               { text: t.nav.features, href: `${homePath}#ozellikler` },
+              { text: t.nav.pricing, href: `${homePath}#pricing` },
               { text: t.nav.blog, href: blogPath },
               { text: t.nav.howItWorks, href: `${homePath}#nasil-calisir` },
             ],
