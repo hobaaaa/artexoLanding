@@ -6,7 +6,7 @@ export const landingDictionary = {
     shortLocale: "TR",
     pricing: {
       title: "Artexo aylık abonelik fiyatı",
-      detail: "14 gün ücretsiz deneyin. Kredi kartı gerekmez. Deneme bitince devam etmek isterseniz aylık abonelik seçebilirsiniz.",
+      detail: "14 gün ücretsiz deneyin. Kredi kartı gerekmez. Denemeden sonra aylık abonelik seçebilirsiniz. Fiyatlara vergiler dahildir. İlk ödemede 14 gün içinde tam iade isteyebilirsiniz.",
       domestic: "Türkiye",
       international: "Türkiye dışındaki işletmeler",
       month: "ay",
@@ -183,7 +183,7 @@ export const landingDictionary = {
     shortLocale: "EN",
     pricing: {
       title: "Artexo monthly pricing",
-      detail: "Try Artexo free for 14 days. No credit card required. Choose a monthly subscription if you want to continue after your trial.",
+      detail: "Try Artexo free for 14 days. No credit card required. Choose a monthly subscription after your trial. Prices include taxes. Request a full refund within 14 days of your first payment.",
       domestic: "Türkiye",
       international: "Businesses outside Türkiye",
       month: "month",

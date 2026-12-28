@@ -2,6 +2,7 @@
 
 import { siteConfig } from "../config/site";
 import { getLocalizedPath, locales } from "../dictionaries/i18n";
+import { policyPaths } from "../dictionaries/policies";
 import { getAllBlogSlugs } from "../sanity/fetch";
 
 function fullUrl(path: string) {
@@ -30,5 +31,9 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...localizedPages, ...blogUrls];
+  const policyUrls = locales.flatMap((locale) => policyPaths.map((policy) => ({
+    url: fullUrl(getLocalizedPath(locale, "/policies/" + policy)),
+  })));
+
+  return [...localizedPages, ...policyUrls, ...blogUrls];
 }

@@ -17,6 +17,7 @@ import Image from "next/image";
 import { getTrialUrl, siteConfig } from "../config/site";
 import { getLocalizedPath,type Locale } from "../dictionaries/i18n";
 import { type LandingDictionary } from "../dictionaries/landing";
+import { policies, policyPaths } from "../dictionaries/policies";
 import type { BlogPost } from "../sanity/fetch";
 import BlogCard from "./blog-card";
 import LanguageSwitcher from "./language/language-switcher";
@@ -539,7 +540,10 @@ export default function LandingPage({
           },
         ]}
         copyright={t.footer.copyright}
-        policies={[]}
+        policies={policyPaths.map((key) => ({
+          text: policies[locale][key].title,
+          href: getLocalizedPath(locale, "/policies/" + key),
+        }))}
         showModeToggle
       />
     </main>

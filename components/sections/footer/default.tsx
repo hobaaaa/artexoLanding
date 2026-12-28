@@ -97,7 +97,7 @@ export default function FooterSection({
           <FooterBottom>
             <div>{copyright}</div>
             {(policies.length > 0 || showModeToggle) && (
-              <div className="flex items-center gap-4">
+              <div className="flex flex-wrap items-center justify-center gap-4">
                 {policies.map((policy) => (
                   <a key={`${policy.href}-${policy.text}`} href={policy.href}>
                     {policy.text}
