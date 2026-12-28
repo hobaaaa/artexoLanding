@@ -17,7 +17,7 @@ import Image from "next/image";
 import { getTrialUrl, siteConfig } from "../config/site";
 import { getLocalizedPath,type Locale } from "../dictionaries/i18n";
 import { type LandingDictionary } from "../dictionaries/landing";
-import { policies, policyPaths } from "../dictionaries/policies";
+import { policies, policyPaths, seller } from "../dictionaries/policies";
 import type { BlogPost } from "../sanity/fetch";
 import BlogCard from "./blog-card";
 import LanguageSwitcher from "./language/language-switcher";
@@ -535,7 +535,9 @@ export default function LandingPage({
             title: t.footer.contact,
             links: [
               { text: t.nav.demo, href: trialUrl ?? `${homePath}#iletisim` },
-              { text: "info@artexo.app", href: "mailto:info@artexo.app" },
+              { text: seller.email, href: "mailto:" + seller.email },
+              { text: seller.phone, href: "tel:" + seller.phone.replaceAll(" ", "") },
+              { text: seller.address, href: getLocalizedPath(locale, "/policies/sales") },
             ],
           },
         ]}

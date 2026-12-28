@@ -7,13 +7,30 @@ export const seller = {
   email: "info@artexo.app",
 };
 
-export const policyPaths = ["sales", "delivery", "refunds"] as const;
+export const policyPaths = ["sales", "delivery", "refunds", "privacy", "about"] as const;
 export type Policy = (typeof policyPaths)[number];
 
 type PolicyText = { title: string; sections: [string, string][] };
 
 export const policies: Record<Locale, Record<Policy, PolicyText>> = {
   tr: {
+    about: {
+      title: "Artexo hakkında",
+      sections: [
+        ["Kimler için?", "Artexo, randevuyla çalışan işletmeler için Deniz Gökbudak tarafından sunulan bir web yazılımıdır. Kuaförler, güzellik salonları ve diğer hizmet işletmeleri çalışma saatlerini, hizmet sürelerini ve personel takvimlerini tek panelden yönetebilir."],
+        ["Nasıl çalışır?", "İşletme sahibi hizmetleri ve çalışanları ekler, rezervasyon bağlantısını müşterileriyle paylaşır. Müşteriler uygun saatleri görüp randevu alabilir. Kurulumla başlayan 14 günlük deneme ücretsizdir."],
+      ],
+    },
+    privacy: {
+      title: "Gizlilik politikası ve aydınlatma metni",
+      sections: [
+        ["Veri sorumlusu", "Artexo’nun hesap, ödeme ve destek işlemlerinde veri sorumlusu aşağıda iletişim bilgileri yer alan Deniz Gökbudak’tır. İşletmeler kendi müşterilerinin randevu verilerinin kullanım amaçlarını belirler. Artexo bu kayıtları işletmenin talimatları doğrultusunda işler."],
+        ["Hangi verileri neden işliyoruz?", "Kayıt, giriş, ödeme, destek ve randevu ekranlarından elektronik olarak bilgi alırız. Hesap ve işletme bilgilerini, iletişim bilgilerini ve randevu kayıtlarını hizmeti sağlamak için işleriz. Fatura bilgilerini ve ödeme durumunu sözleşmenin yürütülmesi ve yasal yükümlülükler için kullanırız. Güvenlik kayıtlarını dolandırıcılığı ve kötüye kullanımı önleme yönündeki meşru menfaatimiz kapsamında işleriz."],
+        ["Hizmet sağlayıcıları", "Uygulamayı çalıştırmak için Vercel, hesap ve veri saklama için Supabase, doğrulama ve bildirimler için Cloudflare ve Resend, ödeme için PayTR kullanılır. Kart bilgileri PayTR formuna girilir. Artexo kart numarasını ve güvenlik kodunu saklamaz. Altyapı sağlayıcılarının sunucuları yurt dışında olabilir. Aktarımlarda uygulanabilir veri koruma kurallarına uyulması gerekir."],
+        ["Saklama ve hesap kapanışı", "Hizmet devam ederken hesap ve işletme kayıtlarını saklarız. Denemenin veya ücretli dönemin sona ermesi hesabı kapatmaz. Hesap kapatma talebinizi doğruladıktan sonra silme sürecini başlatırız. Yasal saklama yükümlülükleri veya uyuşmazlıklar nedeniyle tutulması gereken kayıtlar yalnız gerekli süre boyunca saklanır."],
+        ["Haklarınız ve başvuru", "Verilerinizin işlenip işlenmediğini, kullanım amaçlarını ve aktarıldığı tarafları öğrenebilir, düzeltme, silme ve uygulanabilir diğer haklarınızı talep edebilirsiniz. Başvurunuzu kayıtlı e-posta adresinizden veya yazılı olarak aşağıdaki adrese iletin. Başvuruları en geç 30 gün içinde yanıtlarız. Randevu verileri için ilgili işletmeyle de iletişime geçebilirsiniz."],
+      ],
+    },
     sales: {
       title: "Mesafeli satış sözleşmesi",
       sections: [
@@ -46,6 +63,23 @@ export const policies: Record<Locale, Record<Policy, PolicyText>> = {
     },
   },
   en: {
+    about: {
+      title: "About Artexo",
+      sections: [
+        ["Who is it for?", "Artexo is web software provided by Deniz Gökbudak for appointment-based businesses. Hairdressers, beauty salons and other service businesses can manage opening hours, service durations and staff calendars from one dashboard."],
+        ["How it works", "The owner adds services and staff and shares a booking link with customers. Customers can check availability and book appointments. The free 14-day trial starts when the business is set up."],
+      ],
+    },
+    privacy: {
+      title: "Privacy policy and data protection notice",
+      sections: [
+        ["Data controller", "Deniz Gökbudak, whose contact details appear below, is the controller for Artexo account, payment and support data. Businesses decide how to use the appointment data of their customers. Artexo processes these records on their instructions."],
+        ["What we collect and why", "We collect data electronically through registration, sign-in, payment, support and booking forms. We process account, business and contact details and booking information to provide the service. Billing details and payment status are used to perform the contract and meet legal obligations. We use security records for our legitimate interest in preventing fraud and abuse."],
+        ["Service providers", "We use Vercel for hosting, Supabase for accounts and storage, Cloudflare and Resend for verification and notifications, and PayTR for payments. Card details are entered in PayTR’s form. Artexo does not store card numbers or security codes. Infrastructure providers may process data outside Türkiye. International transfers are subject to applicable data protection rules."],
+        ["Retention and account closure", "We keep account and business records while the service continues. Trial or subscription expiry does not close the account. We start the deletion process after verifying your request to close the account. We retain records needed for legal obligations or disputes only for as long as necessary."],
+        ["Your rights and requests", "You may ask whether we process your data, why we use it and who receives it. You may request correction, deletion and other applicable rights. Contact us from your registered email address or write to the address below. We respond within 30 days. For booking data you may also contact the relevant business."],
+      ],
+    },
     sales: {
       title: "Distance sales agreement",
       sections: [
